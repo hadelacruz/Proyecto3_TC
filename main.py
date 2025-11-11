@@ -7,19 +7,17 @@ from yaml_parser import YAMLParser
 import sys
 
 def print_header(title):
-    """Imprime un encabezado formateado"""
     print("\n" + "="*70)
     print(f" {title}")
     print("="*70)
 
 def run_recognizer():
-    """Ejecuta la Máquina de Turing Reconocedora"""
     print_header("MÁQUINA DE TURING RECONOCEDORA")
     print("\nLenguaje: L = {a^n b^n | n >= 1}")
     print("Descripción: Reconoce cadenas con el mismo número de a's seguidas de b's")
     
     # Cargar la MT desde el archivo YAML
-    tm, inputs = YAMLParser.load_and_create('mt_recognizer.yaml')
+    tm, inputs = YAMLParser.load_and_create('mt_recognizer/mt_recognizer.yaml')
     
     print("\nInformación de la Máquina:")
     print(f"  - Estados: {tm.states}")
@@ -36,7 +34,10 @@ def run_recognizer():
     
     for i in range(2):
         input_str = inputs[i]
-        accepted, _, steps = tm.run(input_str, verbose=True)
+        output_file = f"mt_recognizer/ejecucion_{i+1}_aceptada.txt"
+        accepted, _, steps = tm.run(input_str, verbose=True, output_file=output_file)
+        status = "ACEPTADA" if accepted else "RECHAZADA"
+        print(f"  '{input_str}' -> {status} ({steps} pasos) -> Guardado en {output_file}")
     
     print("\n" + "-"*70)
     print("CADENAS QUE DEBEN SER RECHAZADAS:")
@@ -44,16 +45,19 @@ def run_recognizer():
     
     for i in range(2, 4):
         input_str = inputs[i]
-        accepted, _, steps = tm.run(input_str, verbose=True)
+        output_file = f"mt_recognizer/ejecucion_{i+1}_rechazada.txt"
+        accepted, _, steps = tm.run(input_str, verbose=True, output_file=output_file)
+        status = "RECHAZADA" if not accepted else "ACEPTADA"
+        print(f"  '{input_str}' -> {status} ({steps} pasos) -> Guardado en {output_file}")
 
 def run_alteration():
-    """Ejecuta la Máquina de Turing Alteradora"""
     print_header("MÁQUINA DE TURING ALTERADORA")
-    print("\nOperación: Invertir (reversa) una cadena binaria")
-    print("Descripción: Toma una cadena de 0's y 1's y la invierte")
+    print("\nOperación: Duplicar una cadena binaria")
+    print("Descripción: Toma una cadena de 0's y 1's y la duplica")
+    print("Ejemplo: 10110 -> 1011010110")
     
     # Cargar la MT desde el archivo YAML
-    tm, inputs = YAMLParser.load_and_create('mt_alteration.yaml')
+    tm, inputs = YAMLParser.load_and_create('mt_alteration/mt_alteration.yaml')
     
     print("\nInformación de la Máquina:")
     print(f"  - Estados: {tm.states}")
@@ -68,28 +72,27 @@ def run_alteration():
     print("EJECUCIONES DE ALTERACIÓN:")
     print("-"*70)
     
-    for input_str in inputs:
-        success, result, steps = tm.run_alteration(input_str, verbose=True)
+    for idx, input_str in enumerate(inputs):
+        output_file = f"mt_alteration/ejecucion_{idx+1}.txt"
+        success, result, steps = tm.run_alteration(input_str, verbose=True, output_file=output_file)
         if success and result:
-            print(f"\n{'*'*60}")
-            print(f"RESULTADO DE LA ALTERACIÓN:")
-            print(f"  Entrada:  {input_str}")
-            print(f"  Salida:   {result}")
-            print(f"{'*'*60}")
+            print(f"\n  Entrada:  '{input_str}'")
+            print(f"  Salida:   '{result}'")
+            print(f"  Pasos:    {steps}")
+            print(f"  Archivo:  {output_file}")
 
 def main():
-    """Función principal"""
     print("\n" + "="*70)
     print(" PROYECTO 3 - TEORÍA DE COMPUTACIÓN")
     print(" Simulador de Máquinas de Turing")
     print("="*70)
     
     while True:
-        print("\n" + "-"*70)
+        print("-"*70)
         print("MENÚ PRINCIPAL:")
         print("-"*70)
         print("1. Ejecutar MT Reconocedora (a^n b^n)")
-        print("2. Ejecutar MT Alteradora (inversa de cadena binaria)")
+        print("2. Ejecutar MT Alteradora (duplicar cadena binaria)")
         print("3. Ejecutar ambas")
         print("4. Salir")
         print("-"*70)

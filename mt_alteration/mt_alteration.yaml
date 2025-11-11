@@ -232,4 +232,6 @@ mt:
 inputs:
   - "11"      # Duplicado: 1011010110
   - "000"      # Duplicado: 1100011000
+  - "11000"      # Duplicado: 1100011000
+  - "101010"     # Duplicado: 101010101010
 

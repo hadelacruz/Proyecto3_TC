@@ -1,0 +1,52 @@
+============================================================
+EJECUTANDO MÁQUINA DE TURING
+============================================================
+Entrada: 'ab'
+
+--- Paso 0 ---
+Estado: q0
+Dato:   ab
+Cache:  BB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 1 ---
+Estado: q1
+Dato:   Xb
+Cache:  BB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 2 ---
+Estado: q2
+Dato:   XY
+Cache:  BB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 3 ---
+Estado: q0
+Dato:   XY
+Cache:  BB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 4 ---
+Estado: q3
+Dato:   XY
+Cache:  BB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 5 ---
+Estado: qaccept
+Dato:   XYB
+Cache:  BBB
+           ^
+Posicion del cabezal: 3
+
+============================================================
+[ACEPTADA] CADENA ACEPTADA
+============================================================
+Cinta final (dato): XYB
+Pasos totales: 5

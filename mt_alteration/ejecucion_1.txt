@@ -1,0 +1,227 @@
+============================================================
+EJECUTANDO MÁQUINA DE TURING
+============================================================
+Entrada: '11'
+
+--- Paso 0 ---
+Estado: q0
+Dato:   11
+Cache:  BB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 1 ---
+Estado: q0
+Dato:   11
+Cache:  BB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 2 ---
+Estado: q0
+Dato:   11
+Cache:  BB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 3 ---
+Estado: q_mark
+Dato:   11#
+Cache:  BBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 4 ---
+Estado: q_mark
+Dato:   11#
+Cache:  BBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 5 ---
+Estado: q_mark
+Dato:   11#
+Cache:  BBB
+        ^
+Posicion del cabezal: -1
+
+--- Paso 6 ---
+Estado: q_search
+Dato:   B11#
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 7 ---
+Estado: q1_1
+Dato:   B11#
+Cache:  BXBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 8 ---
+Estado: q1_1
+Dato:   B11#
+Cache:  BXBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 9 ---
+Estado: q1_1
+Dato:   B11#
+Cache:  BXBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 10 ---
+Estado: q_back
+Dato:   B11#1
+Cache:  BXBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 11 ---
+Estado: q_back
+Dato:   B11#1
+Cache:  BXBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 12 ---
+Estado: q_back
+Dato:   B11#1
+Cache:  BXBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 13 ---
+Estado: q_back
+Dato:   B11#1
+Cache:  BXBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 14 ---
+Estado: q_search
+Dato:   B11#1
+Cache:  BXBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 15 ---
+Estado: q_search
+Dato:   B11#1
+Cache:  BXBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 16 ---
+Estado: q1_1
+Dato:   B11#1
+Cache:  BXXBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 17 ---
+Estado: q1_1
+Dato:   B11#1
+Cache:  BXXBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 18 ---
+Estado: q1_1
+Dato:   B11#1
+Cache:  BXXBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 19 ---
+Estado: q_back
+Dato:   B11#11
+Cache:  BXXBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 20 ---
+Estado: q_back
+Dato:   B11#11
+Cache:  BXXBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 21 ---
+Estado: q_back
+Dato:   B11#11
+Cache:  BXXBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 22 ---
+Estado: q_back
+Dato:   B11#11
+Cache:  BXXBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 23 ---
+Estado: q_back
+Dato:   B11#11
+Cache:  BXXBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 24 ---
+Estado: q_search
+Dato:   B11#11
+Cache:  BXXBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 25 ---
+Estado: q_search
+Dato:   B11#11
+Cache:  BXXBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 26 ---
+Estado: q_search
+Dato:   B11#11
+Cache:  BXXBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 27 ---
+Estado: q_clean
+Dato:   B11#11
+Cache:  BXXBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 28 ---
+Estado: q_clean
+Dato:   B11#11
+Cache:  BXBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 29 ---
+Estado: q_clean
+Dato:   B11#11
+Cache:  BBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 30 ---
+Estado: qaccept
+Dato:   B11#11
+Cache:  BBBBBB
+         ^
+Posicion del cabezal: 1
+
+============================================================
+[ACEPTADA] CADENA ACEPTADA
+============================================================
+Cinta final (dato): B11#11
+Pasos totales: 30

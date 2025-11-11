@@ -1,0 +1,108 @@
+============================================================
+EJECUTANDO MÁQUINA DE TURING
+============================================================
+Entrada: 'aabb'
+
+--- Paso 0 ---
+Estado: q0
+Dato:   aabb
+Cache:  BBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 1 ---
+Estado: q1
+Dato:   Xabb
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 2 ---
+Estado: q1
+Dato:   Xabb
+Cache:  BBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 3 ---
+Estado: q2
+Dato:   XaYb
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 4 ---
+Estado: q2
+Dato:   XaYb
+Cache:  BBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 5 ---
+Estado: q0
+Dato:   XaYb
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 6 ---
+Estado: q1
+Dato:   XXYb
+Cache:  BBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 7 ---
+Estado: q1
+Dato:   XXYb
+Cache:  BBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 8 ---
+Estado: q2
+Dato:   XXYY
+Cache:  BBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 9 ---
+Estado: q2
+Dato:   XXYY
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 10 ---
+Estado: q0
+Dato:   XXYY
+Cache:  BBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 11 ---
+Estado: q3
+Dato:   XXYY
+Cache:  BBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 12 ---
+Estado: q3
+Dato:   XXYY
+Cache:  BBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 13 ---
+Estado: qaccept
+Dato:   XXYYB
+Cache:  BBBBB
+             ^
+Posicion del cabezal: 5
+
+============================================================
+[ACEPTADA] CADENA ACEPTADA
+============================================================
+Cinta final (dato): XXYYB
+Pasos totales: 13

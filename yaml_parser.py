@@ -5,11 +5,7 @@ Parser de archivos YAML para configuración de Máquinas de Turing
 import yaml
 from turing_machine import TuringMachine
 
-class YAMLParser:
-    """
-    Clase para parsear archivos YAML de configuración de MT
-    """
-    
+class YAMLParser:    
     @staticmethod
     def parse_file(filename):
         """

@@ -3,11 +3,7 @@ Proyecto 3 - Teoría de Computación
 Simulador de Máquinas de Turing de una cinta
 """
 
-class TuringMachine:
-    """
-    Implementación de una Máquina de Turing de una cinta
-    """
-    
+class TuringMachine:    
     def __init__(self, states, input_alphabet, tape_alphabet, initial_state, 
                  accept_states, transitions, blank_symbol='B'):
         """
@@ -104,7 +100,7 @@ class TuringMachine:
         
         return None
     
-    def print_instantaneous_description(self, tape, head_position, current_state, step):
+    def print_instantaneous_description(self, tape, head_position, current_state, step, file=None):
         """
         Imprime la descripción instantánea de la MT
         
@@ -113,6 +109,7 @@ class TuringMachine:
             head_position: Posición del cabezal
             current_state: Estado actual
             step: Número de paso
+            file: Archivo donde escribir (None para consola)
         """
         # Mostrar la cinta - solo el dato (primera componente)
         tape_str = ''.join(cell[0] for cell in tape)
@@ -123,14 +120,19 @@ class TuringMachine:
         # Crear indicador de posición del cabezal
         pointer = ' ' * head_position + '^'
         
-        print(f"\n--- Paso {step} ---")
-        print(f"Estado: {current_state}")
-        print(f"Dato:   {tape_str}")
-        print(f"Cache:  {cache_str}")
-        print(f"        {pointer}")
-        print(f"Posicion del cabezal: {head_position}")
+        output = f"\n--- Paso {step} ---\n"
+        output += f"Estado: {current_state}\n"
+        output += f"Dato:   {tape_str}\n"
+        output += f"Cache:  {cache_str}\n"
+        output += f"        {pointer}\n"
+        output += f"Posicion del cabezal: {head_position}\n"
+        
+        if file:
+            file.write(output)
+        else:
+            print(output, end='')
     
-    def run(self, input_string, verbose=True, max_steps=1000):
+    def run(self, input_string, verbose=True, max_steps=1000, output_file=None):
         """
         Ejecuta la Máquina de Turing sobre una cadena de entrada
         
@@ -138,6 +140,7 @@ class TuringMachine:
             input_string: Cadena de entrada
             verbose: Si True, muestra las descripciones instantáneas
             max_steps: Número máximo de pasos para evitar loops infinitos
+            output_file: Ruta del archivo donde guardar las descripciones (None para consola)
             
         Returns:
             Tupla (aceptada, cinta_final, pasos)
@@ -148,23 +151,39 @@ class TuringMachine:
         current_state = self.initial_state
         step = 0
         
-        if verbose:
+        # Abrir archivo si se especificó
+        file_handle = None
+        if output_file and verbose:
+            file_handle = open(output_file, 'w', encoding='utf-8')
+            header = f"{'='*60}\n"
+            header += f"EJECUTANDO MÁQUINA DE TURING\n"
+            header += f"{'='*60}\n"
+            header += f"Entrada: '{input_string}'\n"
+            file_handle.write(header)
+        elif verbose:
             print(f"\n{'='*60}")
             print(f"EJECUTANDO MÁQUINA DE TURING")
             print(f"{'='*60}")
             print(f"Entrada: '{input_string}'")
-            self.print_instantaneous_description(tape, head_position, current_state, step)
+        
+        if verbose:
+            self.print_instantaneous_description(tape, head_position, current_state, step, file_handle)
         
         # Ejecutar la máquina
         while step < max_steps:
             # Verificar si llegamos a un estado de aceptación
             if current_state in self.accept_states:
-                if verbose:
-                    print(f"\n{'='*60}")
-                    print(f"[ACEPTADA] CADENA ACEPTADA")
-                    print(f"{'='*60}")
-                    print(f"Cinta final (dato): {''.join(cell[0] for cell in tape)}")
-                    print(f"Pasos totales: {step}")
+                result_msg = f"\n{'='*60}\n"
+                result_msg += f"[ACEPTADA] CADENA ACEPTADA\n"
+                result_msg += f"{'='*60}\n"
+                result_msg += f"Cinta final (dato): {''.join(cell[0] for cell in tape)}\n"
+                result_msg += f"Pasos totales: {step}\n"
+                
+                if file_handle:
+                    file_handle.write(result_msg)
+                    file_handle.close()
+                elif verbose:
+                    print(result_msg, end='')
                 return True, tape, step
             
             # Extender cinta si es necesario
@@ -182,12 +201,17 @@ class TuringMachine:
             
             if transition is None:
                 # No hay transición, rechazar
-                if verbose:
-                    print(f"\n{'='*60}")
-                    print(f"[RECHAZADA] CADENA RECHAZADA")
-                    print(f"{'='*60}")
-                    print(f"No existe transicion para ({current_state}, [{current_dato}, {current_cache}])")
-                    print(f"Pasos totales: {step}")
+                result_msg = f"\n{'='*60}\n"
+                result_msg += f"[RECHAZADA] CADENA RECHAZADA\n"
+                result_msg += f"{'='*60}\n"
+                result_msg += f"No existe transicion para ({current_state}, [{current_dato}, {current_cache}])\n"
+                result_msg += f"Pasos totales: {step}\n"
+                
+                if file_handle:
+                    file_handle.write(result_msg)
+                    file_handle.close()
+                elif verbose:
+                    print(result_msg, end='')
                 return False, tape, step
             
             # Aplicar transición
@@ -211,16 +235,21 @@ class TuringMachine:
             step += 1
             
             if verbose:
-                self.print_instantaneous_description(tape, head_position, current_state, step)
+                self.print_instantaneous_description(tape, head_position, current_state, step, file_handle)
         
         # Si llegamos aquí, excedimos el máximo de pasos
-        if verbose:
-            print(f"\n{'='*60}")
-            print(f"[RECHAZADA] CADENA RECHAZADA (maximo de pasos excedido)")
-            print(f"{'='*60}")
+        result_msg = f"\n{'='*60}\n"
+        result_msg += f"[RECHAZADA] CADENA RECHAZADA (maximo de pasos excedido)\n"
+        result_msg += f"{'='*60}\n"
+        
+        if file_handle:
+            file_handle.write(result_msg)
+            file_handle.close()
+        elif verbose:
+            print(result_msg, end='')
         return False, tape, step
     
-    def run_alteration(self, input_string, verbose=True, max_steps=1000):
+    def run_alteration(self, input_string, verbose=True, max_steps=1000, output_file=None):
         """
         Ejecuta la Máquina de Turing alteradora y retorna la cinta final
         
@@ -228,11 +257,12 @@ class TuringMachine:
             input_string: Cadena de entrada
             verbose: Si True, muestra las descripciones instantáneas
             max_steps: Número máximo de pasos
+            output_file: Ruta del archivo donde guardar las descripciones (None para consola)
             
         Returns:
             Tupla (éxito, cadena_alterada, pasos)
         """
-        accepted, final_tape, steps = self.run(input_string, verbose, max_steps)
+        accepted, final_tape, steps = self.run(input_string, verbose, max_steps, output_file)
         
         if accepted:
             # Extraer la cadena alterada (solo dato, sin blancos/marcadores)

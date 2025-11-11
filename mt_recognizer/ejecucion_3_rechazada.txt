@@ -1,0 +1,45 @@
+============================================================
+EJECUTANDO MÁQUINA DE TURING
+============================================================
+Entrada: 'abbb'
+
+--- Paso 0 ---
+Estado: q0
+Dato:   abbb
+Cache:  BBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 1 ---
+Estado: q1
+Dato:   Xbbb
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 2 ---
+Estado: q2
+Dato:   XYbb
+Cache:  BBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 3 ---
+Estado: q0
+Dato:   XYbb
+Cache:  BBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 4 ---
+Estado: q3
+Dato:   XYbb
+Cache:  BBBB
+          ^
+Posicion del cabezal: 2
+
+============================================================
+[RECHAZADA] CADENA RECHAZADA
+============================================================
+No existe transicion para (q3, [b, B])
+Pasos totales: 4
