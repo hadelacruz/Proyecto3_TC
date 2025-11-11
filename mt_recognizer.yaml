@@ -1,0 +1,94 @@
+# Máquina de Turing Reconocedora
+# Reconoce el lenguaje L = {a^n b^n | n >= 1}
+# Es decir, cadenas con el mismo número de a's seguidas de b's
+# FORMATO: Cada transición lee/escribe 2 símbolos [dato, cache]
+
+mt:
+  states: [q0, q1, q2, q3, qaccept]
+  input_alphabet: [a, b]
+  tape_alphabet: [a, b, X, Y, B]
+  initial_state: q0
+  accept_states: [qaccept]
+  blank_symbol: B
+  
+  transitions:
+    # Estado q0: Inicio - buscar primera 'a' no marcada
+    - state: q0
+      read: [a, B]
+      write: [X, B]
+      move: R
+      next: q1
+    
+    # Si solo encontramos Y's, ir a verificación final
+    - state: q0
+      read: [Y, B]
+      write: [Y, B]
+      move: R
+      next: q3
+    
+    # Estado q1: Avanzar sobre a's y Y's hasta encontrar b
+    - state: q1
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [Y, B]
+      write: [Y, B]
+      move: R
+      next: q1
+    
+    # Encontramos una b, marcarla con Y
+    - state: q1
+      read: [b, B]
+      write: [Y, B]
+      move: L
+      next: q2
+    
+    # Estado q2: Regresar al inicio
+    - state: q2
+      read: [a, B]
+      write: [a, B]
+      move: L
+      next: q2
+    
+    - state: q2
+      read: [Y, B]
+      write: [Y, B]
+      move: L
+      next: q2
+    
+    - state: q2
+      read: [X, B]
+      write: [X, B]
+      move: R
+      next: q0
+    
+    - state: q2
+      read: [B, B]
+      write: [B, B]
+      move: R
+      next: q0
+    
+    # Estado q3: Verificación final - solo deben quedar Y's y B
+    - state: q3
+      read: [Y, B]
+      write: [Y, B]
+      move: R
+      next: q3
+    
+    - state: q3
+      read: [B, B]
+      write: [B, B]
+      move: R
+      next: qaccept
+
+# Cadenas de entrada para probar
+inputs:
+  # Cadenas ACEPTADAS (longitud >= 5)
+  - "ab"      # 3 a's y 3 b's - ACEPTADA
+  - "aabb"      # 3 a's y 3 b's - ACEPTADA
+  - "abbb"      # 3 a's y 3 b's - ACEPTADA
+  - "aab"      # 3 a's y 3 b's - ACEPTADA
+

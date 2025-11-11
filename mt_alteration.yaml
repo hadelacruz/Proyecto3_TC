@@ -1,0 +1,235 @@
+# Máquina de Turing Alteradora
+# Duplica una cadena binaria (alfabeto: {0, 1})
+# Ejemplo: 10110 -> 1011010110
+# FORMATO: Cada transición lee/escribe 2 símbolos [dato, cache]
+# ALGORITMO: Agregar # al final de la cadena original como separador
+
+mt:
+  states: [q0, q1_0, q1_1, q_mark, q_search, q_back, q_clean, qaccept]
+  input_alphabet: [0, 1]
+  tape_alphabet: [0, 1, X, B, '#']
+  initial_state: q0
+  accept_states: [qaccept]
+  blank_symbol: B
+  
+  transitions:
+    # === FASE 0: Ir al final y marcar con # ===
+    - state: q0
+      read: [0, B]
+      write: [0, B]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [1, B]
+      write: [1, B]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [B, B]
+      write: ['#', B]
+      move: L
+      next: q_mark
+    
+    # === FASE 1 (q_mark): Regresar al inicio ===
+    - state: q_mark
+      read: [0, B]
+      write: [0, B]
+      move: L
+      next: q_mark
+    
+    - state: q_mark
+      read: [1, B]
+      write: [1, B]
+      move: L
+      next: q_mark
+    
+    - state: q_mark
+      read: [B, B]
+      write: [B, B]
+      move: R
+      next: q_search
+    
+    # === FASE 2 (q_search): Buscar siguiente símbolo no procesado ===
+    - state: q_search
+      read: [0, X]
+      write: [0, X]
+      move: R
+      next: q_search
+    
+    - state: q_search
+      read: [1, X]
+      write: [1, X]
+      move: R
+      next: q_search
+    
+    - state: q_search
+      read: [0, B]
+      write: [0, X]
+      move: R
+      next: q1_0
+    
+    - state: q_search
+      read: [1, B]
+      write: [1, X]
+      move: R
+      next: q1_1
+    
+    # Si encontramos #, terminamos - limpiar
+    - state: q_search
+      read: ['#', B]
+      write: ['#', B]
+      move: L
+      next: q_clean
+    
+    # === FASE 3 (q1_0, q1_1): Ir al final y escribir ===
+    # Estado q1_0: Copiar un 0
+    - state: q1_0
+      read: [0, B]
+      write: [0, B]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [1, B]
+      write: [1, B]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [0, X]
+      write: [0, X]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [1, X]
+      write: [1, X]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: ['#', B]
+      write: ['#', B]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [B, B]
+      write: [0, B]
+      move: L
+      next: q_back
+    
+    # Estado q1_1: Copiar un 1
+    - state: q1_1
+      read: [0, B]
+      write: [0, B]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [1, B]
+      write: [1, B]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [0, X]
+      write: [0, X]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [1, X]
+      write: [1, X]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: ['#', B]
+      write: ['#', B]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [B, B]
+      write: [1, B]
+      move: L
+      next: q_back
+    
+    # === FASE 4 (q_back): Regresar al inicio ===
+    - state: q_back
+      read: [0, B]
+      write: [0, B]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: [1, B]
+      write: [1, B]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: [0, X]
+      write: [0, X]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: [1, X]
+      write: [1, X]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: ['#', B]
+      write: ['#', B]
+      move: L
+      next: q_back
+    
+    # Llegamos al inicio
+    - state: q_back
+      read: [B, B]
+      write: [B, B]
+      move: R
+      next: q_search
+    
+    # === FASE 5 (q_clean): Limpiar marcadores X y # ===
+    - state: q_clean
+      read: [0, X]
+      write: [0, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
+      read: [1, X]
+      write: [1, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
+      read: [0, B]
+      write: [0, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
+      read: [1, B]
+      write: [1, B]
+      move: L
+      next: q_clean
+    
+    # Llegamos al inicio
+    - state: q_clean
+      read: [B, B]
+      write: [B, B]
+      move: R
+      next: qaccept
+
+# Cadenas de entrada para probar (longitud >= 5)
+inputs:
+  - "11"      # Duplicado: 1011010110
+  - "000"      # Duplicado: 1100011000
+
