@@ -1,45 +1,94 @@
 ============================================================
 EJECUTANDO MÁQUINA DE TURING
 ============================================================
-Entrada: 'abbb'
+Entrada: 'aabcc'
 
 --- Paso 0 ---
 Estado: q0
-Dato:   abbb
-Cache:  BBBB
+Dato:   aabcc
+Cache:  BBBBB
         ^
 Posicion del cabezal: 0
 
 --- Paso 1 ---
 Estado: q1
-Dato:   Xbbb
-Cache:  BBBB
+Dato:   Xabcc
+Cache:  BBBBB
          ^
 Posicion del cabezal: 1
 
 --- Paso 2 ---
-Estado: q2
-Dato:   XYbb
-Cache:  BBBB
-        ^
-Posicion del cabezal: 0
+Estado: q1
+Dato:   Xabcc
+Cache:  BBBBB
+          ^
+Posicion del cabezal: 2
 
 --- Paso 3 ---
-Estado: q0
-Dato:   XYbb
-Cache:  BBBB
-         ^
-Posicion del cabezal: 1
+Estado: q2
+Dato:   XaYcc
+Cache:  BBBBB
+           ^
+Posicion del cabezal: 3
 
 --- Paso 4 ---
 Estado: q3
-Dato:   XYbb
-Cache:  BBBB
+Dato:   XaYZc
+Cache:  BBBBB
           ^
 Posicion del cabezal: 2
+
+--- Paso 5 ---
+Estado: q3
+Dato:   XaYZc
+Cache:  BBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 6 ---
+Estado: q3
+Dato:   XaYZc
+Cache:  BBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 7 ---
+Estado: q3
+Dato:   XaYZc
+Cache:  BBBBB
+        ^
+Posicion del cabezal: -1
+
+--- Paso 8 ---
+Estado: q0
+Dato:   BXaYZc
+Cache:  BBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 9 ---
+Estado: q0
+Dato:   BXaYZc
+Cache:  BBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 10 ---
+Estado: q1
+Dato:   BXXYZc
+Cache:  BBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 11 ---
+Estado: q1
+Dato:   BXXYZc
+Cache:  BBBBBB
+            ^
+Posicion del cabezal: 4
 
 ============================================================
 [RECHAZADA] CADENA RECHAZADA
 ============================================================
-No existe transicion para (q3, [b, B])
-Pasos totales: 4
+No existe transicion para (q1, [Z, B])
+Pasos totales: 11

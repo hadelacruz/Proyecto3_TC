@@ -7,8 +7,8 @@ Alex
 ### Descripción
 Este proyecto implementa un simulador de Máquinas de Turing de una cinta en Python, cumpliendo con todos los requisitos del Proyecto 3:
 
-1. **Máquina de Turing Reconocedora**: Reconoce el lenguaje L = {a^n b^n | n >= 1}
-2. **Máquina de Turing Alteradora**: Invierte (reversa) cadenas binarias
+1. **Máquina de Turing Reconocedora**: Reconoce el lenguaje L = {a^n b^n c^n | n >= 1}
+2. **Máquina de Turing Alteradora**: Duplica cadenas binarias
 
 ### Características Implementadas
 
@@ -65,52 +65,54 @@ El programa mostrará un menú con las siguientes opciones:
 
 ### Máquinas de Turing Implementadas
 
-#### 1. MT Reconocedora - L = {a^n b^n | n >= 1}
+#### 1. MT Reconocedora - L = {a^n b^n c^n | n >= 1}
 
-**Descripción**: Reconoce cadenas que tienen el mismo número de 'a's seguidas del mismo número de 'b's.
+**Descripción**: Reconoce cadenas que tienen el mismo número de 'a's, 'b's y 'c's en ese orden.
 
-**Estados**: [q0, q1, q2, q3, q4, qaccept, qreject]
+**Estados**: [q0, q1, q2, q3, q5, qaccept]
 
-**Alfabeto de entrada**: {a, b}
+**Alfabeto de entrada**: {a, b, c}
 
-**Alfabeto de cinta**: {a, b, X, Y, B}
+**Alfabeto de cinta**: {a, b, c, X, Y, Z, B}
 
 **Funcionamiento**:
 1. Marca la primera 'a' con 'X'
-2. Busca la primera 'b' y la marca con 'Y'
-3. Regresa al inicio
-4. Repite hasta procesar todas las letras
-5. Acepta si todas las 'a's tienen su 'b' correspondiente
+2. Busca la primera 'b' no marcada y la marca con 'Y'
+3. Busca la primera 'c' no marcada y la marca con 'Z'
+4. Regresa al inicio
+5. Repite hasta procesar todas las letras
+6. Acepta si todas las 'a's, 'b's y 'c's tienen su correspondencia
 
 **Cadenas de prueba**:
-- ✓ "aaabbb" (3 a's, 3 b's) - ACEPTADA
-- ✓ "aaaabbbb" (4 a's, 4 b's) - ACEPTADA
-- ✗ "aabbb" (2 a's, 3 b's) - RECHAZADA
-- ✗ "aaabb" (3 a's, 2 b's) - RECHAZADA
+- ✓ "aabbcc" (2 a's, 2 b's, 2 c's) - ACEPTADA
+- ✓ "aaabbbccc" (3 a's, 3 b's, 3 c's) - ACEPTADA
+- ✗ "aabbc" (2 a's, 2 b's, 1 c) - RECHAZADA
+- ✗ "aaabbcc" (3 a's, 2 b's, 2 c's) - RECHAZADA
 
-#### 2. MT Alteradora - Inversa de Cadena Binaria
+#### 2. MT Alteradora - Duplicación de Cadenas
 
-**Descripción**: Invierte una cadena de 0's y 1's.
+**Descripción**: Duplica una cadena que puede contener números binarios (0, 1) y letras (a, b), agregando un separador '#'.
 
-**Estados**: [q0, q1, q2, q3, q4, q5, qaccept]
+**Estados**: [q0, q1_0, q1_1, q1_a, q1_b, q_mark, q_search, q_back, q_clean, qaccept]
 
-**Alfabeto de entrada**: {0, 1}
+**Alfabeto de entrada**: {0, 1, a, b}
 
-**Alfabeto de cinta**: {0, 1, X, Y, B}
+**Alfabeto de cinta**: {0, 1, a, b, X, B, '#'}
 
 **Funcionamiento**:
-1. Marca el primer símbolo de la izquierda
-2. Va al final de la cinta
-3. Escribe el símbolo al final
-4. Regresa al inicio
-5. Repite hasta invertir toda la cadena
-6. Limpia las marcas
+1. Va al final de la entrada y agrega el separador '#'
+2. Regresa al inicio
+3. Marca el primer símbolo no procesado con 'X'
+4. Va al final (después del '#') y escribe el símbolo
+5. Regresa al inicio
+6. Repite hasta duplicar toda la cadena
+7. Limpia las marcas 'X'
 
 **Cadenas de prueba**:
-- "10110" → "01101"
-- "11000" → "00011"
-- "101010" → "010101"
-- "111100" → "001111"
+- "11000" → "11000#11000" (cadena binaria)
+- "101010" → "101010#101010" (cadena binaria)
+- "10ab" → "10ab#10ab" (mixto: números y letras)
+- "abba" → "abba#abba" (letras)
 
 ### Formato de Archivos YAML
 
@@ -166,7 +168,7 @@ Posición del cabezal: 1
 ### Notas Técnicas
 
 - **Una sola cinta**: Ambas máquinas usan una única cinta como se requiere
-- **Símbolos auxiliares**: Se usan X, Y para marcar símbolos procesados
+- **Símbolos auxiliares**: Se usan X, Y, Z para marcar símbolos procesados
 - **Blank symbol**: 'B' representa espacios en blanco
 - **Prevención de loops**: Máximo 1000 pasos por ejecución
 - **Extensión dinámica**: La cinta se extiende automáticamente si es necesario

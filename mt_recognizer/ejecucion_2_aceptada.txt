@@ -1,108 +1,423 @@
 ============================================================
 EJECUTANDO MÁQUINA DE TURING
 ============================================================
-Entrada: 'aabb'
+Entrada: 'aaabbbccc'
 
 --- Paso 0 ---
 Estado: q0
-Dato:   aabb
-Cache:  BBBB
+Dato:   aaabbbccc
+Cache:  BBBBBBBBB
         ^
 Posicion del cabezal: 0
 
 --- Paso 1 ---
 Estado: q1
-Dato:   Xabb
-Cache:  BBBB
+Dato:   Xaabbbccc
+Cache:  BBBBBBBBB
          ^
 Posicion del cabezal: 1
 
 --- Paso 2 ---
 Estado: q1
-Dato:   Xabb
-Cache:  BBBB
+Dato:   Xaabbbccc
+Cache:  BBBBBBBBB
           ^
 Posicion del cabezal: 2
 
 --- Paso 3 ---
-Estado: q2
-Dato:   XaYb
-Cache:  BBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 4 ---
-Estado: q2
-Dato:   XaYb
-Cache:  BBBB
-        ^
-Posicion del cabezal: 0
-
---- Paso 5 ---
-Estado: q0
-Dato:   XaYb
-Cache:  BBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 6 ---
 Estado: q1
-Dato:   XXYb
-Cache:  BBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 7 ---
-Estado: q1
-Dato:   XXYb
-Cache:  BBBB
+Dato:   Xaabbbccc
+Cache:  BBBBBBBBB
            ^
 Posicion del cabezal: 3
 
---- Paso 8 ---
+--- Paso 4 ---
 Estado: q2
-Dato:   XXYY
-Cache:  BBBB
-          ^
-Posicion del cabezal: 2
+Dato:   XaaYbbccc
+Cache:  BBBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 5 ---
+Estado: q2
+Dato:   XaaYbbccc
+Cache:  BBBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 6 ---
+Estado: q2
+Dato:   XaaYbbccc
+Cache:  BBBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 7 ---
+Estado: q3
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 8 ---
+Estado: q3
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
+            ^
+Posicion del cabezal: 4
 
 --- Paso 9 ---
-Estado: q2
-Dato:   XXYY
-Cache:  BBBB
-         ^
-Posicion del cabezal: 1
+Estado: q3
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
+           ^
+Posicion del cabezal: 3
 
 --- Paso 10 ---
-Estado: q0
-Dato:   XXYY
-Cache:  BBBB
+Estado: q3
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
           ^
 Posicion del cabezal: 2
 
 --- Paso 11 ---
 Estado: q3
-Dato:   XXYY
-Cache:  BBBB
-           ^
-Posicion del cabezal: 3
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
+         ^
+Posicion del cabezal: 1
 
 --- Paso 12 ---
 Estado: q3
-Dato:   XXYY
-Cache:  BBBB
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 13 ---
+Estado: q3
+Dato:   XaaYbbZcc
+Cache:  BBBBBBBBB
+        ^
+Posicion del cabezal: -1
+
+--- Paso 14 ---
+Estado: q0
+Dato:   BXaaYbbZcc
+Cache:  BBBBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 15 ---
+Estado: q0
+Dato:   BXaaYbbZcc
+Cache:  BBBBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 16 ---
+Estado: q1
+Dato:   BXXaYbbZcc
+Cache:  BBBBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 17 ---
+Estado: q1
+Dato:   BXXaYbbZcc
+Cache:  BBBBBBBBBB
             ^
 Posicion del cabezal: 4
 
---- Paso 13 ---
-Estado: qaccept
-Dato:   XXYYB
-Cache:  BBBBB
+--- Paso 18 ---
+Estado: q1
+Dato:   BXXaYbbZcc
+Cache:  BBBBBBBBBB
              ^
 Posicion del cabezal: 5
+
+--- Paso 19 ---
+Estado: q2
+Dato:   BXXaYYbZcc
+Cache:  BBBBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 20 ---
+Estado: q2
+Dato:   BXXaYYbZcc
+Cache:  BBBBBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 21 ---
+Estado: q2
+Dato:   BXXaYYbZcc
+Cache:  BBBBBBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 22 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 23 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 24 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 25 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 26 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 27 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 28 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 29 ---
+Estado: q3
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 30 ---
+Estado: q0
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 31 ---
+Estado: q0
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 32 ---
+Estado: q0
+Dato:   BXXaYYbZZc
+Cache:  BBBBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 33 ---
+Estado: q1
+Dato:   BXXXYYbZZc
+Cache:  BBBBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 34 ---
+Estado: q1
+Dato:   BXXXYYbZZc
+Cache:  BBBBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 35 ---
+Estado: q1
+Dato:   BXXXYYbZZc
+Cache:  BBBBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 36 ---
+Estado: q2
+Dato:   BXXXYYYZZc
+Cache:  BBBBBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 37 ---
+Estado: q2
+Dato:   BXXXYYYZZc
+Cache:  BBBBBBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 38 ---
+Estado: q2
+Dato:   BXXXYYYZZc
+Cache:  BBBBBBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 39 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 40 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 41 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 42 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 43 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 44 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 45 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 46 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 47 ---
+Estado: q3
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 48 ---
+Estado: q0
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 49 ---
+Estado: q0
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 50 ---
+Estado: q0
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 51 ---
+Estado: q0
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 52 ---
+Estado: q4
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 53 ---
+Estado: q4
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 54 ---
+Estado: q4
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 55 ---
+Estado: q4
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 56 ---
+Estado: q4
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 57 ---
+Estado: q4
+Dato:   BXXXYYYZZZ
+Cache:  BBBBBBBBBB
+                  ^
+Posicion del cabezal: 10
+
+--- Paso 58 ---
+Estado: qaccept
+Dato:   BXXXYYYZZZB
+Cache:  BBBBBBBBBBB
+                   ^
+Posicion del cabezal: 11
 
 ============================================================
 [ACEPTADA] CADENA ACEPTADA
 ============================================================
-Cinta final (dato): XXYYB
-Pasos totales: 13
+Cinta final (dato): BXXXYYYZZZB
+Pasos totales: 58

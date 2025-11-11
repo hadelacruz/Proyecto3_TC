@@ -91,7 +91,7 @@ def main():
         print("-"*70)
         print("MENÚ PRINCIPAL:")
         print("-"*70)
-        print("1. Ejecutar MT Reconocedora (a^n b^n)")
+        print("1. Ejecutar MT Reconocedora (a^n b^n c^n)")
         print("2. Ejecutar MT Alteradora (duplicar cadena binaria)")
         print("3. Ejecutar ambas")
         print("4. Salir")

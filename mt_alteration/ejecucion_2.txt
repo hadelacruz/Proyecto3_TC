@@ -1,381 +1,815 @@
 ============================================================
 EJECUTANDO MÁQUINA DE TURING
 ============================================================
-Entrada: '000'
+Entrada: '00011'
 
 --- Paso 0 ---
 Estado: q0
-Dato:   000
-Cache:  BBB
+Dato:   00011
+Cache:  BBBBB
         ^
 Posicion del cabezal: 0
 
 --- Paso 1 ---
 Estado: q0
-Dato:   000
-Cache:  BBB
+Dato:   00011
+Cache:  BBBBB
          ^
 Posicion del cabezal: 1
 
 --- Paso 2 ---
 Estado: q0
-Dato:   000
-Cache:  BBB
+Dato:   00011
+Cache:  BBBBB
           ^
 Posicion del cabezal: 2
 
 --- Paso 3 ---
 Estado: q0
-Dato:   000
-Cache:  BBB
+Dato:   00011
+Cache:  BBBBB
            ^
 Posicion del cabezal: 3
 
 --- Paso 4 ---
-Estado: q_mark
-Dato:   000#
-Cache:  BBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 5 ---
-Estado: q_mark
-Dato:   000#
-Cache:  BBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 6 ---
-Estado: q_mark
-Dato:   000#
-Cache:  BBBB
-        ^
-Posicion del cabezal: 0
-
---- Paso 7 ---
-Estado: q_mark
-Dato:   000#
-Cache:  BBBB
-        ^
-Posicion del cabezal: -1
-
---- Paso 8 ---
-Estado: q_search
-Dato:   B000#
+Estado: q0
+Dato:   00011
 Cache:  BBBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 9 ---
-Estado: q1_0
-Dato:   B000#
-Cache:  BXBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 10 ---
-Estado: q1_0
-Dato:   B000#
-Cache:  BXBBB
-           ^
-Posicion del cabezal: 3
-
---- Paso 11 ---
-Estado: q1_0
-Dato:   B000#
-Cache:  BXBBB
             ^
 Posicion del cabezal: 4
 
---- Paso 12 ---
-Estado: q1_0
-Dato:   B000#
-Cache:  BXBBB
+--- Paso 5 ---
+Estado: q0
+Dato:   00011
+Cache:  BBBBB
              ^
 Posicion del cabezal: 5
 
---- Paso 13 ---
-Estado: q_back
-Dato:   B000#0
-Cache:  BXBBBB
+--- Paso 6 ---
+Estado: q_mark
+Dato:   00011#
+Cache:  BBBBBB
             ^
 Posicion del cabezal: 4
 
+--- Paso 7 ---
+Estado: q_mark
+Dato:   00011#
+Cache:  BBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 8 ---
+Estado: q_mark
+Dato:   00011#
+Cache:  BBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 9 ---
+Estado: q_mark
+Dato:   00011#
+Cache:  BBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 10 ---
+Estado: q_mark
+Dato:   00011#
+Cache:  BBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 11 ---
+Estado: q_mark
+Dato:   00011#
+Cache:  BBBBBB
+        ^
+Posicion del cabezal: -1
+
+--- Paso 12 ---
+Estado: q_search
+Dato:   B00011#
+Cache:  BBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 13 ---
+Estado: q1_0
+Dato:   B00011#
+Cache:  BXBBBBB
+          ^
+Posicion del cabezal: 2
+
 --- Paso 14 ---
-Estado: q_back
-Dato:   B000#0
-Cache:  BXBBBB
+Estado: q1_0
+Dato:   B00011#
+Cache:  BXBBBBB
            ^
 Posicion del cabezal: 3
 
 --- Paso 15 ---
-Estado: q_back
-Dato:   B000#0
-Cache:  BXBBBB
-          ^
-Posicion del cabezal: 2
+Estado: q1_0
+Dato:   B00011#
+Cache:  BXBBBBB
+            ^
+Posicion del cabezal: 4
 
 --- Paso 16 ---
-Estado: q_back
-Dato:   B000#0
-Cache:  BXBBBB
-         ^
-Posicion del cabezal: 1
+Estado: q1_0
+Dato:   B00011#
+Cache:  BXBBBBB
+             ^
+Posicion del cabezal: 5
 
 --- Paso 17 ---
-Estado: q_back
-Dato:   B000#0
-Cache:  BXBBBB
-        ^
-Posicion del cabezal: 0
+Estado: q1_0
+Dato:   B00011#
+Cache:  BXBBBBB
+              ^
+Posicion del cabezal: 6
 
 --- Paso 18 ---
-Estado: q_search
-Dato:   B000#0
-Cache:  BXBBBB
-         ^
-Posicion del cabezal: 1
+Estado: q1_0
+Dato:   B00011#
+Cache:  BXBBBBB
+               ^
+Posicion del cabezal: 7
 
 --- Paso 19 ---
-Estado: q_search
-Dato:   B000#0
-Cache:  BXBBBB
-          ^
-Posicion del cabezal: 2
+Estado: q_back
+Dato:   B00011#0
+Cache:  BXBBBBBB
+              ^
+Posicion del cabezal: 6
 
 --- Paso 20 ---
-Estado: q1_0
-Dato:   B000#0
-Cache:  BXXBBB
-           ^
-Posicion del cabezal: 3
+Estado: q_back
+Dato:   B00011#0
+Cache:  BXBBBBBB
+             ^
+Posicion del cabezal: 5
 
 --- Paso 21 ---
-Estado: q1_0
-Dato:   B000#0
-Cache:  BXXBBB
+Estado: q_back
+Dato:   B00011#0
+Cache:  BXBBBBBB
             ^
 Posicion del cabezal: 4
 
 --- Paso 22 ---
-Estado: q1_0
-Dato:   B000#0
-Cache:  BXXBBB
-             ^
-Posicion del cabezal: 5
+Estado: q_back
+Dato:   B00011#0
+Cache:  BXBBBBBB
+           ^
+Posicion del cabezal: 3
 
 --- Paso 23 ---
-Estado: q1_0
-Dato:   B000#0
-Cache:  BXXBBB
-              ^
-Posicion del cabezal: 6
+Estado: q_back
+Dato:   B00011#0
+Cache:  BXBBBBBB
+          ^
+Posicion del cabezal: 2
 
 --- Paso 24 ---
 Estado: q_back
-Dato:   B000#00
-Cache:  BXXBBBB
-             ^
-Posicion del cabezal: 5
-
---- Paso 25 ---
-Estado: q_back
-Dato:   B000#00
-Cache:  BXXBBBB
-            ^
-Posicion del cabezal: 4
-
---- Paso 26 ---
-Estado: q_back
-Dato:   B000#00
-Cache:  BXXBBBB
-           ^
-Posicion del cabezal: 3
-
---- Paso 27 ---
-Estado: q_back
-Dato:   B000#00
-Cache:  BXXBBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 28 ---
-Estado: q_back
-Dato:   B000#00
-Cache:  BXXBBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 29 ---
-Estado: q_back
-Dato:   B000#00
-Cache:  BXXBBBB
-        ^
-Posicion del cabezal: 0
-
---- Paso 30 ---
-Estado: q_search
-Dato:   B000#00
-Cache:  BXXBBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 31 ---
-Estado: q_search
-Dato:   B000#00
-Cache:  BXXBBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 32 ---
-Estado: q_search
-Dato:   B000#00
-Cache:  BXXBBBB
-           ^
-Posicion del cabezal: 3
-
---- Paso 33 ---
-Estado: q1_0
-Dato:   B000#00
-Cache:  BXXXBBB
-            ^
-Posicion del cabezal: 4
-
---- Paso 34 ---
-Estado: q1_0
-Dato:   B000#00
-Cache:  BXXXBBB
-             ^
-Posicion del cabezal: 5
-
---- Paso 35 ---
-Estado: q1_0
-Dato:   B000#00
-Cache:  BXXXBBB
-              ^
-Posicion del cabezal: 6
-
---- Paso 36 ---
-Estado: q1_0
-Dato:   B000#00
-Cache:  BXXXBBB
-               ^
-Posicion del cabezal: 7
-
---- Paso 37 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-              ^
-Posicion del cabezal: 6
-
---- Paso 38 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-             ^
-Posicion del cabezal: 5
-
---- Paso 39 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-            ^
-Posicion del cabezal: 4
-
---- Paso 40 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-           ^
-Posicion del cabezal: 3
-
---- Paso 41 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 42 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 43 ---
-Estado: q_back
-Dato:   B000#000
-Cache:  BXXXBBBB
-        ^
-Posicion del cabezal: 0
-
---- Paso 44 ---
-Estado: q_search
-Dato:   B000#000
-Cache:  BXXXBBBB
-         ^
-Posicion del cabezal: 1
-
---- Paso 45 ---
-Estado: q_search
-Dato:   B000#000
-Cache:  BXXXBBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 46 ---
-Estado: q_search
-Dato:   B000#000
-Cache:  BXXXBBBB
-           ^
-Posicion del cabezal: 3
-
---- Paso 47 ---
-Estado: q_search
-Dato:   B000#000
-Cache:  BXXXBBBB
-            ^
-Posicion del cabezal: 4
-
---- Paso 48 ---
-Estado: q_clean
-Dato:   B000#000
-Cache:  BXXXBBBB
-           ^
-Posicion del cabezal: 3
-
---- Paso 49 ---
-Estado: q_clean
-Dato:   B000#000
-Cache:  BXXBBBBB
-          ^
-Posicion del cabezal: 2
-
---- Paso 50 ---
-Estado: q_clean
-Dato:   B000#000
+Dato:   B00011#0
 Cache:  BXBBBBBB
          ^
 Posicion del cabezal: 1
 
---- Paso 51 ---
-Estado: q_clean
-Dato:   B000#000
-Cache:  BBBBBBBB
+--- Paso 25 ---
+Estado: q_back
+Dato:   B00011#0
+Cache:  BXBBBBBB
         ^
 Posicion del cabezal: 0
 
+--- Paso 26 ---
+Estado: q_search
+Dato:   B00011#0
+Cache:  BXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 27 ---
+Estado: q_search
+Dato:   B00011#0
+Cache:  BXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 28 ---
+Estado: q1_0
+Dato:   B00011#0
+Cache:  BXXBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 29 ---
+Estado: q1_0
+Dato:   B00011#0
+Cache:  BXXBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 30 ---
+Estado: q1_0
+Dato:   B00011#0
+Cache:  BXXBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 31 ---
+Estado: q1_0
+Dato:   B00011#0
+Cache:  BXXBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 32 ---
+Estado: q1_0
+Dato:   B00011#0
+Cache:  BXXBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 33 ---
+Estado: q1_0
+Dato:   B00011#0
+Cache:  BXXBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 34 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 35 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 36 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 37 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 38 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 39 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 40 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 41 ---
+Estado: q_back
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 42 ---
+Estado: q_search
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 43 ---
+Estado: q_search
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 44 ---
+Estado: q_search
+Dato:   B00011#00
+Cache:  BXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 45 ---
+Estado: q1_0
+Dato:   B00011#00
+Cache:  BXXXBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 46 ---
+Estado: q1_0
+Dato:   B00011#00
+Cache:  BXXXBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 47 ---
+Estado: q1_0
+Dato:   B00011#00
+Cache:  BXXXBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 48 ---
+Estado: q1_0
+Dato:   B00011#00
+Cache:  BXXXBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 49 ---
+Estado: q1_0
+Dato:   B00011#00
+Cache:  BXXXBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 50 ---
+Estado: q1_0
+Dato:   B00011#00
+Cache:  BXXXBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 51 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+                ^
+Posicion del cabezal: 8
+
 --- Paso 52 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 53 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 54 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 55 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 56 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 57 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 58 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 59 ---
+Estado: q_back
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 60 ---
+Estado: q_search
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 61 ---
+Estado: q_search
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 62 ---
+Estado: q_search
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 63 ---
+Estado: q_search
+Dato:   B00011#000
+Cache:  BXXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 64 ---
+Estado: q1_1
+Dato:   B00011#000
+Cache:  BXXXXBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 65 ---
+Estado: q1_1
+Dato:   B00011#000
+Cache:  BXXXXBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 66 ---
+Estado: q1_1
+Dato:   B00011#000
+Cache:  BXXXXBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 67 ---
+Estado: q1_1
+Dato:   B00011#000
+Cache:  BXXXXBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 68 ---
+Estado: q1_1
+Dato:   B00011#000
+Cache:  BXXXXBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 69 ---
+Estado: q1_1
+Dato:   B00011#000
+Cache:  BXXXXBBBBB
+                  ^
+Posicion del cabezal: 10
+
+--- Paso 70 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 71 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 72 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 73 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 74 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 75 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 76 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 77 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 78 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 79 ---
+Estado: q_back
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 80 ---
+Estado: q_search
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 81 ---
+Estado: q_search
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 82 ---
+Estado: q_search
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 83 ---
+Estado: q_search
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 84 ---
+Estado: q_search
+Dato:   B00011#0001
+Cache:  BXXXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 85 ---
+Estado: q1_1
+Dato:   B00011#0001
+Cache:  BXXXXXBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 86 ---
+Estado: q1_1
+Dato:   B00011#0001
+Cache:  BXXXXXBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 87 ---
+Estado: q1_1
+Dato:   B00011#0001
+Cache:  BXXXXXBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 88 ---
+Estado: q1_1
+Dato:   B00011#0001
+Cache:  BXXXXXBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 89 ---
+Estado: q1_1
+Dato:   B00011#0001
+Cache:  BXXXXXBBBBB
+                  ^
+Posicion del cabezal: 10
+
+--- Paso 90 ---
+Estado: q1_1
+Dato:   B00011#0001
+Cache:  BXXXXXBBBBB
+                   ^
+Posicion del cabezal: 11
+
+--- Paso 91 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+                  ^
+Posicion del cabezal: 10
+
+--- Paso 92 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+                 ^
+Posicion del cabezal: 9
+
+--- Paso 93 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+                ^
+Posicion del cabezal: 8
+
+--- Paso 94 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 95 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 96 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 97 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 98 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 99 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 100 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 101 ---
+Estado: q_back
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 102 ---
+Estado: q_search
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 103 ---
+Estado: q_search
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 104 ---
+Estado: q_search
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 105 ---
+Estado: q_search
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 106 ---
+Estado: q_search
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 107 ---
+Estado: q_search
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 108 ---
+Estado: q_clean
+Dato:   B00011#00011
+Cache:  BXXXXXBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 109 ---
+Estado: q_clean
+Dato:   B00011#00011
+Cache:  BXXXXBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 110 ---
+Estado: q_clean
+Dato:   B00011#00011
+Cache:  BXXXBBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 111 ---
+Estado: q_clean
+Dato:   B00011#00011
+Cache:  BXXBBBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 112 ---
+Estado: q_clean
+Dato:   B00011#00011
+Cache:  BXBBBBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 113 ---
+Estado: q_clean
+Dato:   B00011#00011
+Cache:  BBBBBBBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 114 ---
 Estado: qaccept
-Dato:   B000#000
-Cache:  BBBBBBBB
+Dato:   B00011#00011
+Cache:  BBBBBBBBBBBB
          ^
 Posicion del cabezal: 1
 
 ============================================================
 [ACEPTADA] CADENA ACEPTADA
 ============================================================
-Cinta final (dato): B000#000
-Pasos totales: 52
+Cinta final (dato): B00011#00011
+Pasos totales: 114

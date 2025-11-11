@@ -1,84 +1,151 @@
 # Máquina de Turing Reconocedora
-# Reconoce el lenguaje L = {a^n b^n | n >= 1}
-# Es decir, cadenas con el mismo número de a's seguidas de b's
+# Reconoce el lenguaje L = {a^n b^n c^n | n >= 1}
+# Es decir, cadenas con el mismo número de a's, b's y c's
+# Ejemplo: "abc", "aabbcc", "aaabbbccc"
 # FORMATO: Cada transición lee/escribe 2 símbolos [dato, cache]
 
 mt:
-  states: [q0, q1, q2, q3, qaccept]
-  input_alphabet: [a, b]
-  tape_alphabet: [a, b, X, Y, B]
+  states: [q0, q1, q2, q3, q4, qaccept]
+  input_alphabet: [a, b, c]
+  tape_alphabet: [a, b, c, X, Y, Z, B]
   initial_state: q0
   accept_states: [qaccept]
   blank_symbol: B
   
   transitions:
-    # Estado q0: Inicio - buscar primera 'a' no marcada
+    # ===== ESTADO q0: Inicio - buscar primera 'a' no marcada =====
+    # Si encontramos una 'a', marcarla con 'X' y buscar su 'b' correspondiente
     - state: q0
       read: [a, B]
       write: [X, B]
       move: R
       next: q1
     
-    # Si solo encontramos Y's, ir a verificación final
+    # Si encontramos 'X' al inicio, avanzar para verificar si hay más 'a's
     - state: q0
-      read: [Y, B]
-      write: [Y, B]
-      move: R
-      next: q3
-    
-    # Estado q1: Avanzar sobre a's y Y's hasta encontrar b
-    - state: q1
-      read: [a, B]
-      write: [a, B]
-      move: R
-      next: q1
-    
-    - state: q1
-      read: [Y, B]
-      write: [Y, B]
-      move: R
-      next: q1
-    
-    # Encontramos una b, marcarla con Y
-    - state: q1
-      read: [b, B]
-      write: [Y, B]
-      move: L
-      next: q2
-    
-    # Estado q2: Regresar al inicio
-    - state: q2
-      read: [a, B]
-      write: [a, B]
-      move: L
-      next: q2
-    
-    - state: q2
-      read: [Y, B]
-      write: [Y, B]
-      move: L
-      next: q2
-    
-    - state: q2
       read: [X, B]
       write: [X, B]
       move: R
       next: q0
     
+    # Si solo encontramos Y's, todas las a's y b's están procesadas, verificar c's
+    - state: q0
+      read: [Y, B]
+      write: [Y, B]
+      move: R
+      next: q4
+    
+    # ===== ESTADO q1: Avanzar sobre X's y a's hasta encontrar una 'b' =====
+    - state: q1
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [X, B]
+      write: [X, B]
+      move: R
+      next: q1
+    
+    - state: q1
+      read: [Y, B]
+      write: [Y, B]
+      move: R
+      next: q1
+    
+    # Encontramos una 'b', marcarla con 'Y' y buscar una 'c'
+    - state: q1
+      read: [b, B]
+      write: [Y, B]
+      move: R
+      next: q2
+    
+    # ===== ESTADO q2: Avanzar sobre Y's y b's hasta encontrar una 'c' =====
     - state: q2
+      read: [b, B]
+      write: [b, B]
+      move: R
+      next: q2
+    
+    - state: q2
+      read: [Y, B]
+      write: [Y, B]
+      move: R
+      next: q2
+    
+    - state: q2
+      read: [Z, B]
+      write: [Z, B]
+      move: R
+      next: q2
+    
+    # Encontramos una 'c', marcarla con 'Z' y regresar al inicio
+    - state: q2
+      read: [c, B]
+      write: [Z, B]
+      move: L
+      next: q3
+    
+    # ===== ESTADO q3: Regresar al inicio de la cinta =====
+    - state: q3
+      read: [a, B]
+      write: [a, B]
+      move: L
+      next: q3
+    
+    - state: q3
+      read: [b, B]
+      write: [b, B]
+      move: L
+      next: q3
+    
+    - state: q3
+      read: [c, B]
+      write: [c, B]
+      move: L
+      next: q3
+    
+    - state: q3
+      read: [X, B]
+      write: [X, B]
+      move: L
+      next: q3
+    
+    - state: q3
+      read: [Y, B]
+      write: [Y, B]
+      move: L
+      next: q3
+    
+    - state: q3
+      read: [Z, B]
+      write: [Z, B]
+      move: L
+      next: q3
+    
+    # Llegamos al inicio (blanco a la izquierda), avanzar y continuar
+    - state: q3
       read: [B, B]
       write: [B, B]
       move: R
       next: q0
     
-    # Estado q3: Verificación final - solo deben quedar Y's y B
-    - state: q3
+    # ===== ESTADO q4: Verificar que solo queden Z's y B =====
+    - state: q4
       read: [Y, B]
       write: [Y, B]
       move: R
-      next: q3
+      next: q4
     
-    - state: q3
+    - state: q4
+      read: [Z, B]
+      write: [Z, B]
+      move: R
+      next: q4
+    
+    # Solo quedan Z's y llegamos al final, ACEPTAR
+    - state: q4
       read: [B, B]
       write: [B, B]
       move: R
@@ -87,8 +154,10 @@ mt:
 # Cadenas de entrada para probar
 inputs:
   # Cadenas ACEPTADAS (longitud >= 5)
-  - "ab"      # 3 a's y 3 b's - ACEPTADA
-  - "aabb"      # 3 a's y 3 b's - ACEPTADA
-  - "abbb"      # 3 a's y 3 b's - ACEPTADA
-  - "aab"      # 3 a's y 3 b's - ACEPTADA
+  - "aabbcc"      # 2 a's, 2 b's, 2 c's - ACEPTADA
+  - "aaabbbccc"   # 3 a's, 3 b's, 3 c's - ACEPTADA
+  
+  # Cadenas RECHAZADAS (longitud >= 5)
+  - "aabcc"       # 2 a's, 2 b's, 1 c - RECHAZADA
+  - "aaabbcc"     # 3 a's, 2 b's, 2 c's - RECHAZADA
 

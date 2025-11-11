@@ -1,66 +1,234 @@
 ============================================================
 EJECUTANDO MÁQUINA DE TURING
 ============================================================
-Entrada: 'aab'
+Entrada: 'aaabbcc'
 
 --- Paso 0 ---
 Estado: q0
-Dato:   aab
-Cache:  BBB
+Dato:   aaabbcc
+Cache:  BBBBBBB
         ^
 Posicion del cabezal: 0
 
 --- Paso 1 ---
 Estado: q1
-Dato:   Xab
-Cache:  BBB
+Dato:   Xaabbcc
+Cache:  BBBBBBB
          ^
 Posicion del cabezal: 1
 
 --- Paso 2 ---
 Estado: q1
-Dato:   Xab
-Cache:  BBB
+Dato:   Xaabbcc
+Cache:  BBBBBBB
           ^
 Posicion del cabezal: 2
 
 --- Paso 3 ---
-Estado: q2
-Dato:   XaY
-Cache:  BBB
-         ^
-Posicion del cabezal: 1
+Estado: q1
+Dato:   Xaabbcc
+Cache:  BBBBBBB
+           ^
+Posicion del cabezal: 3
 
 --- Paso 4 ---
 Estado: q2
-Dato:   XaY
-Cache:  BBB
-        ^
-Posicion del cabezal: 0
+Dato:   XaaYbcc
+Cache:  BBBBBBB
+            ^
+Posicion del cabezal: 4
 
 --- Paso 5 ---
-Estado: q0
-Dato:   XaY
-Cache:  BBB
-         ^
-Posicion del cabezal: 1
+Estado: q2
+Dato:   XaaYbcc
+Cache:  BBBBBBB
+             ^
+Posicion del cabezal: 5
 
 --- Paso 6 ---
-Estado: q1
-Dato:   XXY
-Cache:  BBB
+Estado: q3
+Dato:   XaaYbZc
+Cache:  BBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 7 ---
+Estado: q3
+Dato:   XaaYbZc
+Cache:  BBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 8 ---
+Estado: q3
+Dato:   XaaYbZc
+Cache:  BBBBBBB
           ^
 Posicion del cabezal: 2
 
---- Paso 7 ---
+--- Paso 9 ---
+Estado: q3
+Dato:   XaaYbZc
+Cache:  BBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 10 ---
+Estado: q3
+Dato:   XaaYbZc
+Cache:  BBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 11 ---
+Estado: q3
+Dato:   XaaYbZc
+Cache:  BBBBBBB
+        ^
+Posicion del cabezal: -1
+
+--- Paso 12 ---
+Estado: q0
+Dato:   BXaaYbZc
+Cache:  BBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 13 ---
+Estado: q0
+Dato:   BXaaYbZc
+Cache:  BBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 14 ---
 Estado: q1
-Dato:   XXY
-Cache:  BBB
+Dato:   BXXaYbZc
+Cache:  BBBBBBBB
            ^
 Posicion del cabezal: 3
+
+--- Paso 15 ---
+Estado: q1
+Dato:   BXXaYbZc
+Cache:  BBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 16 ---
+Estado: q1
+Dato:   BXXaYbZc
+Cache:  BBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 17 ---
+Estado: q2
+Dato:   BXXaYYZc
+Cache:  BBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 18 ---
+Estado: q2
+Dato:   BXXaYYZc
+Cache:  BBBBBBBB
+               ^
+Posicion del cabezal: 7
+
+--- Paso 19 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+              ^
+Posicion del cabezal: 6
+
+--- Paso 20 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 21 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 22 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 23 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 24 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 25 ---
+Estado: q3
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+        ^
+Posicion del cabezal: 0
+
+--- Paso 26 ---
+Estado: q0
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+         ^
+Posicion del cabezal: 1
+
+--- Paso 27 ---
+Estado: q0
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+          ^
+Posicion del cabezal: 2
+
+--- Paso 28 ---
+Estado: q0
+Dato:   BXXaYYZZ
+Cache:  BBBBBBBB
+           ^
+Posicion del cabezal: 3
+
+--- Paso 29 ---
+Estado: q1
+Dato:   BXXXYYZZ
+Cache:  BBBBBBBB
+            ^
+Posicion del cabezal: 4
+
+--- Paso 30 ---
+Estado: q1
+Dato:   BXXXYYZZ
+Cache:  BBBBBBBB
+             ^
+Posicion del cabezal: 5
+
+--- Paso 31 ---
+Estado: q1
+Dato:   BXXXYYZZ
+Cache:  BBBBBBBB
+              ^
+Posicion del cabezal: 6
 
 ============================================================
 [RECHAZADA] CADENA RECHAZADA
 ============================================================
-No existe transicion para (q1, [B, B])
-Pasos totales: 7
+No existe transicion para (q1, [Z, B])
+Pasos totales: 31

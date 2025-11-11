@@ -1,13 +1,14 @@
-# Máquina de Turing Alteradora
-# Duplica una cadena binaria (alfabeto: {0, 1})
+﻿# Máquina de Turing Alteradora
+# Duplica una cadena de números binarios y letras (alfabeto: {0, 1, a, b})
 # Ejemplo: 10110 -> 1011010110
+# Ejemplo: abba -> abbaabba
 # FORMATO: Cada transición lee/escribe 2 símbolos [dato, cache]
 # ALGORITMO: Agregar # al final de la cadena original como separador
 
 mt:
-  states: [q0, q1_0, q1_1, q_mark, q_search, q_back, q_clean, qaccept]
-  input_alphabet: [0, 1]
-  tape_alphabet: [0, 1, X, B, '#']
+  states: [q0, q1_0, q1_1, q1_a, q1_b, q_mark, q_search, q_back, q_clean, qaccept]
+  input_alphabet: [0, 1, a, b]
+  tape_alphabet: [0, 1, a, b, X, B, '#']
   initial_state: q0
   accept_states: [qaccept]
   blank_symbol: B
@@ -23,6 +24,18 @@ mt:
     - state: q0
       read: [1, B]
       write: [1, B]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q0
+    
+    - state: q0
+      read: [b, B]
+      write: [b, B]
       move: R
       next: q0
     
@@ -46,6 +59,18 @@ mt:
       next: q_mark
     
     - state: q_mark
+      read: [a, B]
+      write: [a, B]
+      move: L
+      next: q_mark
+    
+    - state: q_mark
+      read: [b, B]
+      write: [b, B]
+      move: L
+      next: q_mark
+    
+    - state: q_mark
       read: [B, B]
       write: [B, B]
       move: R
@@ -65,6 +90,18 @@ mt:
       next: q_search
     
     - state: q_search
+      read: [a, X]
+      write: [a, X]
+      move: R
+      next: q_search
+    
+    - state: q_search
+      read: [b, X]
+      write: [b, X]
+      move: R
+      next: q_search
+    
+    - state: q_search
       read: [0, B]
       write: [0, X]
       move: R
@@ -75,6 +112,18 @@ mt:
       write: [1, X]
       move: R
       next: q1_1
+    
+    - state: q_search
+      read: [a, B]
+      write: [a, X]
+      move: R
+      next: q1_a
+    
+    - state: q_search
+      read: [b, B]
+      write: [b, X]
+      move: R
+      next: q1_b
     
     # Si encontramos #, terminamos - limpiar
     - state: q_search
@@ -106,6 +155,30 @@ mt:
     - state: q1_0
       read: [1, X]
       write: [1, X]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [b, B]
+      write: [b, B]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [a, X]
+      write: [a, X]
+      move: R
+      next: q1_0
+    
+    - state: q1_0
+      read: [b, X]
+      write: [b, X]
       move: R
       next: q1_0
     
@@ -147,6 +220,30 @@ mt:
       next: q1_1
     
     - state: q1_1
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [b, B]
+      write: [b, B]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [a, X]
+      write: [a, X]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
+      read: [b, X]
+      write: [b, X]
+      move: R
+      next: q1_1
+    
+    - state: q1_1
       read: ['#', B]
       write: ['#', B]
       move: R
@@ -155,6 +252,128 @@ mt:
     - state: q1_1
       read: [B, B]
       write: [1, B]
+      move: L
+      next: q_back
+    
+    # Estado q1_a: Copiar una 'a'
+    - state: q1_a
+      read: [0, B]
+      write: [0, B]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [1, B]
+      write: [1, B]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [b, B]
+      write: [b, B]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [0, X]
+      write: [0, X]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [1, X]
+      write: [1, X]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [a, X]
+      write: [a, X]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [b, X]
+      write: [b, X]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: ['#', B]
+      write: ['#', B]
+      move: R
+      next: q1_a
+    
+    - state: q1_a
+      read: [B, B]
+      write: [a, B]
+      move: L
+      next: q_back
+    
+    # Estado q1_b: Copiar una 'b'
+    - state: q1_b
+      read: [0, B]
+      write: [0, B]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [1, B]
+      write: [1, B]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [a, B]
+      write: [a, B]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [b, B]
+      write: [b, B]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [0, X]
+      write: [0, X]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [1, X]
+      write: [1, X]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [a, X]
+      write: [a, X]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [b, X]
+      write: [b, X]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: ['#', B]
+      write: ['#', B]
+      move: R
+      next: q1_b
+    
+    - state: q1_b
+      read: [B, B]
+      write: [b, B]
       move: L
       next: q_back
     
@@ -172,6 +391,18 @@ mt:
       next: q_back
     
     - state: q_back
+      read: [a, B]
+      write: [a, B]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: [b, B]
+      write: [b, B]
+      move: L
+      next: q_back
+    
+    - state: q_back
       read: [0, X]
       write: [0, X]
       move: L
@@ -180,6 +411,18 @@ mt:
     - state: q_back
       read: [1, X]
       write: [1, X]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: [a, X]
+      write: [a, X]
+      move: L
+      next: q_back
+    
+    - state: q_back
+      read: [b, X]
+      write: [b, X]
       move: L
       next: q_back
     
@@ -210,6 +453,18 @@ mt:
       next: q_clean
     
     - state: q_clean
+      read: [a, X]
+      write: [a, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
+      read: [b, X]
+      write: [b, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
       read: [0, B]
       write: [0, B]
       move: L
@@ -218,6 +473,18 @@ mt:
     - state: q_clean
       read: [1, B]
       write: [1, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
+      read: [a, B]
+      write: [a, B]
+      move: L
+      next: q_clean
+    
+    - state: q_clean
+      read: [b, B]
+      write: [b, B]
       move: L
       next: q_clean
     
@@ -230,8 +497,8 @@ mt:
 
 # Cadenas de entrada para probar (longitud >= 5)
 inputs:
-  - "11"      # Duplicado: 1011010110
-  - "000"      # Duplicado: 1100011000
-  - "11000"      # Duplicado: 1100011000
-  - "101010"     # Duplicado: 101010101010
+  - "11100"      # Duplicado: 11100#11100
+  - "00011"      # Duplicado: 00011#00011
+  - "aabb1"      # Duplicado: aabb1#aabb1
+  - "bbaa0"      # Duplicado: bbaa0#bbaa0 
 
