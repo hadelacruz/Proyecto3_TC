@@ -2,7 +2,12 @@
 ## Simulador de Máquinas de Turing
 
 ### Autor
-Alex
+Humberto de la Cruz y Daniel Juárez 
+
+### Video Funcionamiento
+
+[![Ver video](https://img.youtube.com/vi/e5cZD1T4NZc/0.jpg)](https://youtu.be/e5cZD1T4NZc)
+
 
 ### Descripción
 Este proyecto implementa un simulador de Máquinas de Turing de una cinta en Python, cumpliendo con todos los requisitos del Proyecto 3:
